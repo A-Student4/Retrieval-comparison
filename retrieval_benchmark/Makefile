@@ -1,6 +1,6 @@
-.PHONY: run install build evaluate clean
+.PHONY: run install build evaluate significance clean
 
-run: install build evaluate
+run: install build evaluate significance
 
 install:
 	pip install -r requirements.txt --break-system-packages
@@ -10,6 +10,9 @@ build:
 
 evaluate:
 	python evaluate.py
+
+significance:
+	python significance.py
 
 clean:
 	rm -f data/corpus.jsonl results/results.json

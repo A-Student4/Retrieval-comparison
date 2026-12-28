@@ -112,8 +112,8 @@
       "qid": "q13",
       "so_id": 63270196,
       "text": "How to do persistent database connection in FastAPI asyncpg connection pool",
-      "category": "semantic",
-      "category_note": "User says persistent connection; docs say lifespan events and connection pool setup",
+      "category": "mixed",
+      "category_note": "Relabelled from semantic: asyncpg and connection pool appear verbatim in the docs, so term matching matters as much as meaning",
       "relevant_docs": ["advanced__events", "tutorial__sql-databases"],
       "primary_doc": "advanced__events"
     },

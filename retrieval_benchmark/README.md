@@ -1,8 +1,14 @@
 # FastAPI Documentation Retrieval Benchmark
 
 **Claim**: For FAQ-style retrieval over the FastAPI documentation corpus,
-Hybrid (RRF) retrieval is the best configuration on both Recall@5 (0.500)
-and MRR@5 (0.430) after filtering navigation pages and correcting ground truth.
+Hybrid (RRF) retrieval has the highest Recall@5 (0.526) and MRR@5 (0.440)
+after filtering navigation pages. With 19 scored queries its lead over BM25
+and Dense is within sampling noise (paired bootstrap, see
+[How sure is this](#how-sure-is-this)); the one difference the data do
+support is that the feature-based reranker is worse than Hybrid and Dense.
+
+Every number below is produced by `make run` from the committed corpus and
+queries, and stored in `results/results.json`.
 
 ---
 
@@ -66,7 +72,7 @@ stratified across difficulty categories:
 |---|---|---|
 | Lexical | 4 | Query vocabulary overlaps heavily with doc vocabulary |
 | Mixed | 6 | Requires both term matching and semantic bridging |
-| Semantic | 3 | Query vocabulary diverges significantly from docs |
+| Semantic | 4 | Query vocabulary diverges significantly from docs |
 | Hard | 5 | Deliberate maximum vocabulary mismatch |
 | Unanswerable | 1 | No relevant document in corpus (q1) |
 
@@ -141,24 +147,51 @@ Metrics computed over 19 answerable queries (q1 excluded as corpus gap).
 ```
 Config       Recall@5      MRR@5     p95 (ms)
 -----------------------------------------------------------------
-BM25            0.421      0.388          6ms
-Dense           0.474      0.381         27ms
-Hybrid          0.500      0.430         36ms  ← best on both metrics
-Reranker        0.316      0.212         68ms  ← bonus attempt: worse
+BM25            0.421      0.388          9ms
+Dense           0.474      0.381         34ms
+Hybrid          0.526      0.440         46ms  ← highest on both metrics
+Reranker        0.263      0.197         92ms  ← bonus attempt: worse
 ```
 
-All configurations satisfy p95 < 1,000ms with large margin.
+All configurations satisfy p95 < 1,000ms with large margin. Latency varies by machine;
+the ordering does not.
 
 **Per-category Recall@5** (n per category in parentheses):
 
 ```
 Category       n    BM25    Dense   Hybrid  Reranker
 ----------------------------------------------------
-lexical        4   0.250   0.500   0.625    0.375
-mixed          6   0.417   0.417   0.417    0.250
-semantic       3   0.500   0.500   0.500    0.250
-hard           5   0.500   0.500   0.500    0.400
+lexical        4   0.250   0.500   0.625     0.375
+mixed          6   0.417   0.417   0.500     0.250
+semantic       4   0.500   0.500   0.500     0.250
+hard           5   0.500   0.500   0.500     0.200
 ```
+
+### How sure is this
+
+`python significance.py` resamples the 19 queries 10,000 times (paired bootstrap:
+both configurations are scored on the same resampled queries) and gives a 95%
+interval for each difference.
+
+```
+Comparison            Metric        Diff   95% interval        Verdict
+------------------------------------------------------------------------------
+BM25 - Hybrid         Recall@5    -0.105   [-0.263, +0.026]    not separated
+BM25 - Hybrid         MRR@5       -0.053   [-0.196, +0.102]    not separated
+Dense - Hybrid        Recall@5    -0.053   [-0.132, +0.000]    not separated
+Dense - Hybrid        MRR@5       -0.060   [-0.191, +0.072]    not separated
+BM25 - Dense          Recall@5    -0.053   [-0.211, +0.079]    not separated
+Hybrid - Reranker     Recall@5    +0.263   [+0.079, +0.474]    separated
+Hybrid - Reranker     MRR@5       +0.243   [+0.075, +0.439]    separated
+Dense - Reranker      Recall@5    +0.211   [+0.026, +0.395]    separated
+```
+
+With 19 queries a single query moves Recall@5 by 0.05, so Hybrid's lead is one or
+two queries wide. The honest reading: Hybrid is never worse than Dense on any
+resample for recall and is the sensible default, but this benchmark is too small
+to rank the first three configurations. Roughly 150 to 200 labelled queries would
+be needed to resolve a 0.05 difference. The reranker result does survive: it is
+worse than what it reranks.
 
 ---
 
@@ -166,12 +199,12 @@ hard           5   0.500   0.500   0.500    0.400
 
 ### Hybrid wins on both metrics
 
-After navigation page filtering, Hybrid (RRF) leads on Recall@5 (0.500) and
-MRR@5 (0.430). The filtering is doing real work: `index.md` was previously
+After navigation page filtering, Hybrid (RRF) leads on Recall@5 (0.526) and
+MRR@5 (0.440). The filtering is doing real work: `index.md` was previously
 consuming rank-1 on q16 in both Hybrid and Reranker results, because it scored
 moderately on every generic FastAPI query and those moderate scores combined
 into a high RRF value. Removing three navigation pages improved Hybrid R@5 by
-0.100 (from 0.400 to 0.500) and recovered q16.
+0.105 (from 0.421 to 0.526 on the 19 scored queries) and recovered q16.
 
 ### BM25's surprising weakness on lexical queries
 
@@ -199,7 +232,7 @@ those terms, BM25 often wins.
 
 ### The reranker: attempted, honest failure
 
-The feature-based reranker regresses to 0.316 R@5 from 0.500 for Hybrid. The
+The feature-based reranker regresses to 0.263 R@5 from 0.526 for Hybrid. The
 failure mechanism: coverage and density features are noisy proxies for relevance
 in technical docs. The query "How to add both file and JSON body in a FastAPI
 POST request" produces high coverage against `tutorial__body`,

@@ -4,33 +4,41 @@
     "n_pages": 56,
     "source": "FastAPI official documentation (GitHub raw, master branch)"
   },
+  "nav_pages_excluded": [
+    "benchmarks",
+    "features",
+    "index"
+  ],
+  "unanswerable": [
+    "q1"
+  ],
   "config_results": [
     {
       "config": "BM25",
-      "n_queries": 20,
-      "recall_at_5": 0.4,
-      "mrr_at_5": 0.36,
-      "p95_ms": 6.0,
+      "n_queries": 19,
+      "recall_at_5": 0.421,
+      "mrr_at_5": 0.388,
+      "p95_ms": 9.24,
       "by_category": {
         "lexical": {
-          "n": 5,
-          "recall": 0.2,
-          "mrr": 0.24
+          "n": 4,
+          "recall": 0.25,
+          "mrr": 0.3
         },
         "mixed": {
-          "n": 5,
-          "recall": 0.4,
-          "mrr": 0.4
+          "n": 6,
+          "recall": 0.417,
+          "mrr": 0.5
         },
         "semantic": {
-          "n": 5,
+          "n": 4,
           "recall": 0.5,
-          "mrr": 0.467
+          "mrr": 0.333
         },
         "hard": {
           "n": 5,
           "recall": 0.5,
-          "mrr": 0.333
+          "mrr": 0.367
         }
       },
       "per_query": [
@@ -40,8 +48,8 @@
           "category": "lexical",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 8.03,
-          "p95_ms": 5.6,
+          "latency_ms": 8.12,
+          "p95_ms": 6.03,
           "top5_docs": [
             "tutorial__testing",
             "tutorial__bigger-applications",
@@ -58,8 +66,8 @@
           "category": "lexical",
           "recall": 0.5,
           "mrr": 1.0,
-          "latency_ms": 5.08,
-          "p95_ms": 4.56,
+          "latency_ms": 5.99,
+          "p95_ms": 6.55,
           "top5_docs": [
             "tutorial__body",
             "tutorial__handling-errors",
@@ -76,8 +84,8 @@
           "category": "lexical",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 3.45,
-          "p95_ms": 3.21,
+          "latency_ms": 7.58,
+          "p95_ms": 3.59,
           "top5_docs": [
             "tutorial__middleware",
             "advanced__middleware",
@@ -94,8 +102,8 @@
           "category": "lexical",
           "recall": 0.5,
           "mrr": 0.2,
-          "latency_ms": 4.9,
-          "p95_ms": 4.43,
+          "latency_ms": 4.27,
+          "p95_ms": 5.91,
           "top5_docs": [
             "deployment__docker",
             "async",
@@ -112,8 +120,8 @@
           "category": "lexical",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 2.33,
-          "p95_ms": 2.07,
+          "latency_ms": 2.15,
+          "p95_ms": 2.76,
           "top5_docs": [
             "deployment__server-workers",
             "tutorial__request-files",
@@ -132,8 +140,8 @@
           "category": "mixed",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 3.74,
-          "p95_ms": 3.57,
+          "latency_ms": 3.2,
+          "p95_ms": 3.26,
           "top5_docs": [
             "deployment__docker",
             "deployment__server-workers",
@@ -150,8 +158,8 @@
           "category": "mixed",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 6.29,
-          "p95_ms": 5.47,
+          "latency_ms": 7.05,
+          "p95_ms": 7.63,
           "top5_docs": [
             "tutorial__request-files",
             "tutorial__body",
@@ -169,13 +177,13 @@
           "category": "mixed",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 4.42,
-          "p95_ms": 4.23,
+          "latency_ms": 6.39,
+          "p95_ms": 10.54,
           "top5_docs": [
-            "index",
             "tutorial__schema-extra-example",
             "tutorial__body-multiple-params",
-            "tutorial__query-params"
+            "tutorial__query-params",
+            "advanced__settings"
           ],
           "relevant": [
             "tutorial__body-updates",
@@ -188,8 +196,8 @@
           "category": "mixed",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 4.84,
-          "p95_ms": 7.24,
+          "latency_ms": 6.02,
+          "p95_ms": 4.6,
           "top5_docs": [
             "tutorial__dependencies__dependencies-in-path-operation-decorators",
             "tutorial__handling-errors",
@@ -207,8 +215,8 @@
           "category": "mixed",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 4.4,
-          "p95_ms": 4.33,
+          "latency_ms": 3.51,
+          "p95_ms": 3.15,
           "top5_docs": [
             "tutorial__dependencies__index",
             "tutorial__dependencies__classes-as-dependencies",
@@ -225,8 +233,8 @@
           "category": "semantic",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 5.57,
-          "p95_ms": 4.87,
+          "latency_ms": 3.76,
+          "p95_ms": 4.2,
           "top5_docs": [
             "tutorial__bigger-applications",
             "tutorial__response-model",
@@ -243,8 +251,8 @@
           "category": "semantic",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 4.21,
-          "p95_ms": 3.6,
+          "latency_ms": 3.34,
+          "p95_ms": 3.41,
           "top5_docs": [
             "tutorial__debugging",
             "tutorial__dependencies__classes-as-dependencies",
@@ -258,11 +266,11 @@
         {
           "qid": "q13",
           "text": "How to do persistent database connection in FastAPI asyncpg connection pool",
-          "category": "semantic",
+          "category": "mixed",
           "recall": 0.5,
           "mrr": 1.0,
-          "latency_ms": 5.43,
-          "p95_ms": 4.67,
+          "latency_ms": 3.98,
+          "p95_ms": 4.1,
           "top5_docs": [
             "advanced__events",
             "deployment__https"
@@ -278,8 +286,8 @@
           "category": "semantic",
           "recall": 1.0,
           "mrr": 0.333,
-          "latency_ms": 6.6,
-          "p95_ms": 6.0,
+          "latency_ms": 4.77,
+          "p95_ms": 7.04,
           "top5_docs": [
             "tutorial__request-files",
             "tutorial__handling-errors",
@@ -297,8 +305,8 @@
           "category": "semantic",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 3.72,
-          "p95_ms": 3.32,
+          "latency_ms": 3.23,
+          "p95_ms": 2.91,
           "top5_docs": [
             "deployment__server-workers",
             "deployment__docker",
@@ -314,14 +322,14 @@
           "text": "FastAPI runs API calls in serial instead of parallel fashion",
           "category": "hard",
           "recall": 1.0,
-          "mrr": 0.333,
-          "latency_ms": 4.78,
-          "p95_ms": 4.28,
+          "mrr": 0.5,
+          "latency_ms": 7.17,
+          "p95_ms": 9.24,
           "top5_docs": [
             "tutorial__middleware",
-            "index",
             "async",
-            "tutorial__testing"
+            "tutorial__testing",
+            "tutorial__dependencies__classes-as-dependencies"
           ],
           "relevant": [
             "async"
@@ -333,8 +341,8 @@
           "category": "hard",
           "recall": 0.5,
           "mrr": 0.333,
-          "latency_ms": 3.67,
-          "p95_ms": 3.01,
+          "latency_ms": 2.63,
+          "p95_ms": 2.39,
           "top5_docs": [
             "tutorial__middleware",
             "tutorial__background-tasks"
@@ -350,8 +358,8 @@
           "category": "hard",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 4.42,
-          "p95_ms": 4.98,
+          "latency_ms": 3.46,
+          "p95_ms": 3.57,
           "top5_docs": [
             "async"
           ],
@@ -365,8 +373,8 @@
           "category": "hard",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 4.89,
-          "p95_ms": 4.28,
+          "latency_ms": 3.39,
+          "p95_ms": 4.22,
           "top5_docs": [
             "tutorial__handling-errors",
             "tutorial__path-params",
@@ -383,8 +391,8 @@
           "category": "hard",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 6.46,
-          "p95_ms": 5.78,
+          "latency_ms": 5.0,
+          "p95_ms": 5.41,
           "top5_docs": [
             "advanced__settings",
             "advanced__path-operation-advanced-configuration",
@@ -401,30 +409,30 @@
     },
     {
       "config": "Dense",
-      "n_queries": 20,
-      "recall_at_5": 0.45,
-      "mrr_at_5": 0.313,
-      "p95_ms": 29.51,
+      "n_queries": 19,
+      "recall_at_5": 0.474,
+      "mrr_at_5": 0.381,
+      "p95_ms": 33.56,
       "by_category": {
         "lexical": {
-          "n": 5,
-          "recall": 0.4,
-          "mrr": 0.157
+          "n": 4,
+          "recall": 0.5,
+          "mrr": 0.237
         },
         "mixed": {
-          "n": 5,
-          "recall": 0.5,
-          "mrr": 0.33
+          "n": 6,
+          "recall": 0.417,
+          "mrr": 0.297
         },
         "semantic": {
-          "n": 5,
-          "recall": 0.4,
-          "mrr": 0.4
+          "n": 4,
+          "recall": 0.5,
+          "mrr": 0.5
         },
         "hard": {
           "n": 5,
           "recall": 0.5,
-          "mrr": 0.367
+          "mrr": 0.5
         }
       },
       "per_query": [
@@ -434,8 +442,8 @@
           "category": "lexical",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 28.67,
-          "p95_ms": 31.34,
+          "latency_ms": 15.73,
+          "p95_ms": 16.5,
           "top5_docs": [
             "advanced__middleware",
             "tutorial__testing",
@@ -451,11 +459,10 @@
           "text": "Python FastAPI error 422 with POST request when sending JSON data",
           "category": "lexical",
           "recall": 0.5,
-          "mrr": 0.333,
-          "latency_ms": 26.09,
-          "p95_ms": 28.31,
+          "mrr": 0.5,
+          "latency_ms": 30.8,
+          "p95_ms": 32.17,
           "top5_docs": [
-            "index",
             "tutorial__handling-errors",
             "tutorial__body",
             "tutorial__request-files"
@@ -471,8 +478,8 @@
           "category": "lexical",
           "recall": 1.0,
           "mrr": 0.25,
-          "latency_ms": 25.78,
-          "p95_ms": 25.93,
+          "latency_ms": 15.66,
+          "p95_ms": 16.59,
           "top5_docs": [
             "advanced__middleware",
             "tutorial__middleware",
@@ -489,8 +496,8 @@
           "category": "lexical",
           "recall": 0.5,
           "mrr": 0.2,
-          "latency_ms": 25.93,
-          "p95_ms": 25.87,
+          "latency_ms": 14.97,
+          "p95_ms": 16.72,
           "top5_docs": [
             "deployment__docker",
             "tutorial__dependencies__classes-as-dependencies",
@@ -507,12 +514,13 @@
           "category": "lexical",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 26.62,
-          "p95_ms": 26.51,
+          "latency_ms": 33.66,
+          "p95_ms": 33.56,
           "top5_docs": [
-            "features",
             "tutorial__path-params",
-            "deployment__index"
+            "deployment__index",
+            "tutorial__sql-databases",
+            "tutorial__testing"
           ],
           "relevant": [
             "tutorial__static-files",
@@ -525,8 +533,8 @@
           "category": "mixed",
           "recall": 0.5,
           "mrr": 0.2,
-          "latency_ms": 29.55,
-          "p95_ms": 28.33,
+          "latency_ms": 16.66,
+          "p95_ms": 17.81,
           "top5_docs": [
             "deployment__docker",
             "tutorial__testing",
@@ -543,8 +551,8 @@
           "category": "mixed",
           "recall": 0.5,
           "mrr": 0.25,
-          "latency_ms": 26.48,
-          "p95_ms": 26.5,
+          "latency_ms": 17.35,
+          "p95_ms": 17.7,
           "top5_docs": [
             "advanced__middleware",
             "tutorial__dependencies__dependencies-in-path-operation-decorators",
@@ -561,12 +569,11 @@
           "text": "Make every field as optional with Pydantic in FastAPI",
           "category": "mixed",
           "recall": 0.5,
-          "mrr": 0.2,
-          "latency_ms": 25.23,
-          "p95_ms": 26.23,
+          "mrr": 0.333,
+          "latency_ms": 31.45,
+          "p95_ms": 34.2,
           "top5_docs": [
             "advanced__settings",
-            "index",
             "tutorial__body-updates"
           ],
           "relevant": [
@@ -580,8 +587,8 @@
           "category": "mixed",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 24.75,
-          "p95_ms": 27.27,
+          "latency_ms": 16.72,
+          "p95_ms": 17.84,
           "top5_docs": [
             "advanced__middleware",
             "tutorial__dependencies__dependencies-in-path-operation-decorators",
@@ -600,8 +607,8 @@
           "category": "mixed",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 26.05,
-          "p95_ms": 26.15,
+          "latency_ms": 17.55,
+          "p95_ms": 16.47,
           "top5_docs": [
             "tutorial__dependencies__index",
             "advanced__middleware",
@@ -619,8 +626,8 @@
           "category": "semantic",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 25.53,
-          "p95_ms": 26.3,
+          "latency_ms": 16.26,
+          "p95_ms": 17.61,
           "top5_docs": [
             "tutorial__dependencies__dependencies-in-path-operation-decorators",
             "tutorial__dependencies__global-dependencies",
@@ -637,8 +644,8 @@
           "category": "semantic",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 24.87,
-          "p95_ms": 26.44,
+          "latency_ms": 16.27,
+          "p95_ms": 17.09,
           "top5_docs": [
             "tutorial__dependencies__classes-as-dependencies",
             "tutorial__debugging",
@@ -652,11 +659,11 @@
         {
           "qid": "q13",
           "text": "How to do persistent database connection in FastAPI asyncpg connection pool",
-          "category": "semantic",
+          "category": "mixed",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 27.15,
-          "p95_ms": 29.51,
+          "latency_ms": 15.17,
+          "p95_ms": 15.73,
           "top5_docs": [
             "tutorial__testing",
             "async",
@@ -674,8 +681,8 @@
           "category": "semantic",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 25.09,
-          "p95_ms": 24.73,
+          "latency_ms": 15.9,
+          "p95_ms": 16.64,
           "top5_docs": [
             "tutorial__dependencies__index",
             "tutorial__dependencies__sub-dependencies"
@@ -690,8 +697,8 @@
           "category": "semantic",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 24.86,
-          "p95_ms": 24.59,
+          "latency_ms": 14.9,
+          "p95_ms": 16.29,
           "top5_docs": [
             "deployment__docker",
             "deployment__server-workers"
@@ -706,14 +713,13 @@
           "text": "FastAPI runs API calls in serial instead of parallel fashion",
           "category": "hard",
           "recall": 1.0,
-          "mrr": 0.333,
-          "latency_ms": 23.65,
-          "p95_ms": 27.57,
+          "mrr": 1.0,
+          "latency_ms": 32.6,
+          "p95_ms": 32.09,
           "top5_docs": [
-            "index",
             "async",
-            "features",
-            "tutorial__body"
+            "tutorial__body",
+            "advanced__response-cookies"
           ],
           "relevant": [
             "async"
@@ -725,8 +731,8 @@
           "category": "hard",
           "recall": 0.5,
           "mrr": 1.0,
-          "latency_ms": 25.24,
-          "p95_ms": 26.08,
+          "latency_ms": 15.42,
+          "p95_ms": 15.68,
           "top5_docs": [
             "tutorial__background-tasks",
             "tutorial__middleware"
@@ -742,8 +748,8 @@
           "category": "hard",
           "recall": 1.0,
           "mrr": 0.5,
-          "latency_ms": 24.52,
-          "p95_ms": 25.52,
+          "latency_ms": 15.37,
+          "p95_ms": 16.04,
           "top5_docs": [
             "tutorial__testing",
             "async"
@@ -758,8 +764,8 @@
           "category": "hard",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 25.75,
-          "p95_ms": 25.14,
+          "latency_ms": 15.63,
+          "p95_ms": 16.09,
           "top5_docs": [
             "tutorial__testing",
             "tutorial__handling-errors",
@@ -776,8 +782,8 @@
           "category": "hard",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 25.54,
-          "p95_ms": 27.41,
+          "latency_ms": 15.33,
+          "p95_ms": 17.77,
           "top5_docs": [
             "advanced__middleware",
             "tutorial__middleware",
@@ -792,30 +798,30 @@
     },
     {
       "config": "Hybrid",
-      "n_queries": 20,
-      "recall_at_5": 0.4,
-      "mrr_at_5": 0.396,
-      "p95_ms": 34.6,
+      "n_queries": 19,
+      "recall_at_5": 0.526,
+      "mrr_at_5": 0.44,
+      "p95_ms": 45.85,
       "by_category": {
         "lexical": {
-          "n": 5,
-          "recall": 0.4,
-          "mrr": 0.317
+          "n": 4,
+          "recall": 0.625,
+          "mrr": 0.396
         },
         "mixed": {
-          "n": 5,
+          "n": 6,
           "recall": 0.5,
-          "mrr": 0.467
+          "mrr": 0.422
         },
         "semantic": {
-          "n": 5,
-          "recall": 0.4,
-          "mrr": 0.4
+          "n": 4,
+          "recall": 0.5,
+          "mrr": 0.5
         },
         "hard": {
           "n": 5,
-          "recall": 0.3,
-          "mrr": 0.4
+          "recall": 0.5,
+          "mrr": 0.45
         }
       },
       "per_query": [
@@ -825,8 +831,8 @@
           "category": "lexical",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 33.35,
-          "p95_ms": 34.2,
+          "latency_ms": 23.94,
+          "p95_ms": 23.95,
           "top5_docs": [
             "tutorial__testing",
             "advanced__middleware",
@@ -844,12 +850,11 @@
           "category": "lexical",
           "recall": 0.5,
           "mrr": 1.0,
-          "latency_ms": 32.76,
-          "p95_ms": 32.9,
+          "latency_ms": 43.14,
+          "p95_ms": 45.65,
           "top5_docs": [
             "tutorial__body",
-            "tutorial__handling-errors",
-            "index"
+            "tutorial__handling-errors"
           ],
           "relevant": [
             "tutorial__body",
@@ -862,8 +867,8 @@
           "category": "lexical",
           "recall": 1.0,
           "mrr": 0.25,
-          "latency_ms": 29.71,
-          "p95_ms": 32.65,
+          "latency_ms": 20.14,
+          "p95_ms": 20.59,
           "top5_docs": [
             "advanced__middleware",
             "tutorial__middleware",
@@ -878,14 +883,14 @@
           "qid": "q4",
           "text": "What is the difference between Uvicorn and Gunicorn plus Uvicorn",
           "category": "lexical",
-          "recall": 0.5,
+          "recall": 1.0,
           "mrr": 0.333,
-          "latency_ms": 32.95,
-          "p95_ms": 34.18,
+          "latency_ms": 44.79,
+          "p95_ms": 46.58,
           "top5_docs": [
             "deployment__docker",
             "deployment__server-workers",
-            "benchmarks"
+            "deployment__manually"
           ],
           "relevant": [
             "deployment__server-workers",
@@ -898,13 +903,13 @@
           "category": "lexical",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 28.72,
-          "p95_ms": 30.0,
+          "latency_ms": 39.95,
+          "p95_ms": 40.11,
           "top5_docs": [
             "tutorial__request-files",
-            "features",
             "deployment__server-workers",
-            "deployment__index"
+            "deployment__index",
+            "python-types"
           ],
           "relevant": [
             "tutorial__static-files",
@@ -917,8 +922,8 @@
           "category": "mixed",
           "recall": 0.5,
           "mrr": 0.333,
-          "latency_ms": 30.97,
-          "p95_ms": 32.6,
+          "latency_ms": 21.19,
+          "p95_ms": 22.4,
           "top5_docs": [
             "deployment__docker",
             "tutorial__testing",
@@ -935,8 +940,8 @@
           "category": "mixed",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 34.62,
-          "p95_ms": 34.3,
+          "latency_ms": 23.66,
+          "p95_ms": 24.38,
           "top5_docs": [
             "tutorial__request-files",
             "tutorial__body-multiple-params",
@@ -952,15 +957,15 @@
           "qid": "q8",
           "text": "Make every field as optional with Pydantic in FastAPI",
           "category": "mixed",
-          "recall": 0.0,
-          "mrr": 0.0,
-          "latency_ms": 31.54,
-          "p95_ms": 32.52,
+          "recall": 0.5,
+          "mrr": 0.2,
+          "latency_ms": 44.62,
+          "p95_ms": 45.85,
           "top5_docs": [
-            "index",
             "advanced__settings",
             "tutorial__schema-extra-example",
-            "tutorial__response-model"
+            "tutorial__response-model",
+            "tutorial__body-updates"
           ],
           "relevant": [
             "tutorial__body-updates",
@@ -973,8 +978,8 @@
           "category": "mixed",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 31.43,
-          "p95_ms": 33.04,
+          "latency_ms": 23.27,
+          "p95_ms": 23.75,
           "top5_docs": [
             "advanced__middleware",
             "tutorial__handling-errors",
@@ -992,8 +997,8 @@
           "category": "mixed",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 30.18,
-          "p95_ms": 33.16,
+          "latency_ms": 21.71,
+          "p95_ms": 22.95,
           "top5_docs": [
             "tutorial__dependencies__index",
             "tutorial__dependencies__classes-as-dependencies",
@@ -1010,8 +1015,8 @@
           "category": "semantic",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 31.12,
-          "p95_ms": 31.77,
+          "latency_ms": 22.34,
+          "p95_ms": 23.55,
           "top5_docs": [
             "tutorial__response-model",
             "tutorial__dependencies__dependencies-in-path-operation-decorators",
@@ -1029,8 +1034,8 @@
           "category": "semantic",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 30.71,
-          "p95_ms": 31.98,
+          "latency_ms": 22.86,
+          "p95_ms": 23.16,
           "top5_docs": [
             "tutorial__debugging",
             "tutorial__dependencies__classes-as-dependencies",
@@ -1044,11 +1049,11 @@
         {
           "qid": "q13",
           "text": "How to do persistent database connection in FastAPI asyncpg connection pool",
-          "category": "semantic",
+          "category": "mixed",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 32.13,
-          "p95_ms": 33.24,
+          "latency_ms": 23.3,
+          "p95_ms": 24.43,
           "top5_docs": [
             "tutorial__testing",
             "deployment__https"
@@ -1064,8 +1069,8 @@
           "category": "semantic",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 34.51,
-          "p95_ms": 34.6,
+          "latency_ms": 24.66,
+          "p95_ms": 24.95,
           "top5_docs": [
             "tutorial__dependencies__index",
             "tutorial__dependencies__sub-dependencies",
@@ -1081,8 +1086,8 @@
           "category": "semantic",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 30.09,
-          "p95_ms": 30.2,
+          "latency_ms": 20.37,
+          "p95_ms": 21.32,
           "top5_docs": [
             "deployment__docker",
             "deployment__server-workers"
@@ -1096,15 +1101,14 @@
           "qid": "q16",
           "text": "FastAPI runs API calls in serial instead of parallel fashion",
           "category": "hard",
-          "recall": 0.0,
-          "mrr": 0.0,
-          "latency_ms": 31.25,
-          "p95_ms": 31.75,
+          "recall": 1.0,
+          "mrr": 0.25,
+          "latency_ms": 44.07,
+          "p95_ms": 44.88,
           "top5_docs": [
-            "index",
             "tutorial__body",
-            "features",
-            "tutorial__request-files"
+            "tutorial__request-files",
+            "async"
           ],
           "relevant": [
             "async"
@@ -1116,8 +1120,8 @@
           "category": "hard",
           "recall": 0.5,
           "mrr": 1.0,
-          "latency_ms": 30.82,
-          "p95_ms": 31.87,
+          "latency_ms": 19.32,
+          "p95_ms": 21.02,
           "top5_docs": [
             "tutorial__background-tasks",
             "tutorial__middleware"
@@ -1133,8 +1137,8 @@
           "category": "hard",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 31.88,
-          "p95_ms": 32.73,
+          "latency_ms": 20.81,
+          "p95_ms": 22.69,
           "top5_docs": [
             "async",
             "tutorial__testing"
@@ -1149,8 +1153,8 @@
           "category": "hard",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 31.21,
-          "p95_ms": 33.71,
+          "latency_ms": 21.51,
+          "p95_ms": 22.13,
           "top5_docs": [
             "tutorial__testing",
             "tutorial__path-params",
@@ -1167,8 +1171,8 @@
           "category": "hard",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 32.84,
-          "p95_ms": 37.24,
+          "latency_ms": 24.16,
+          "p95_ms": 28.88,
           "top5_docs": [
             "tutorial__query-params-str-validations",
             "advanced__middleware",
@@ -1184,25 +1188,25 @@
     },
     {
       "config": "Reranker",
-      "n_queries": 20,
-      "recall_at_5": 0.225,
-      "mrr_at_5": 0.175,
-      "p95_ms": 73.55,
+      "n_queries": 19,
+      "recall_at_5": 0.263,
+      "mrr_at_5": 0.197,
+      "p95_ms": 91.9,
       "by_category": {
         "lexical": {
-          "n": 5,
-          "recall": 0.3,
-          "mrr": 0.1
+          "n": 4,
+          "recall": 0.375,
+          "mrr": 0.125
         },
         "mixed": {
-          "n": 5,
-          "recall": 0.2,
-          "mrr": 0.2
+          "n": 6,
+          "recall": 0.25,
+          "mrr": 0.208
         },
         "semantic": {
-          "n": 5,
-          "recall": 0.2,
-          "mrr": 0.2
+          "n": 4,
+          "recall": 0.25,
+          "mrr": 0.25
         },
         "hard": {
           "n": 5,
@@ -1215,15 +1219,15 @@
           "qid": "q1",
           "text": "FastAPI throws an error Error loading ASGI app Could not import module api",
           "category": "lexical",
-          "recall": 0.0,
-          "mrr": 0.0,
-          "latency_ms": 68.65,
-          "p95_ms": 71.4,
+          "recall": 0.5,
+          "mrr": 0.2,
+          "latency_ms": 48.79,
+          "p95_ms": 52.0,
           "top5_docs": [
             "tutorial__bigger-applications",
             "tutorial__testing",
             "tutorial__handling-errors",
-            "advanced__middleware"
+            "deployment__manually"
           ],
           "relevant": [
             "tutorial__first-steps",
@@ -1236,8 +1240,8 @@
           "category": "lexical",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 69.41,
-          "p95_ms": 69.54,
+          "latency_ms": 48.5,
+          "p95_ms": 53.73,
           "top5_docs": [
             "tutorial__handling-errors",
             "tutorial__path-params",
@@ -1254,8 +1258,8 @@
           "category": "lexical",
           "recall": 1.0,
           "mrr": 0.25,
-          "latency_ms": 65.25,
-          "p95_ms": 63.79,
+          "latency_ms": 43.45,
+          "p95_ms": 45.0,
           "top5_docs": [
             "tutorial__middleware",
             "advanced__middleware",
@@ -1272,8 +1276,8 @@
           "category": "lexical",
           "recall": 0.5,
           "mrr": 0.25,
-          "latency_ms": 64.07,
-          "p95_ms": 66.96,
+          "latency_ms": 45.8,
+          "p95_ms": 51.72,
           "top5_docs": [
             "tutorial__dependencies__classes-as-dependencies",
             "deployment__docker",
@@ -1291,13 +1295,13 @@
           "category": "lexical",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 61.81,
-          "p95_ms": 62.02,
+          "latency_ms": 80.71,
+          "p95_ms": 81.61,
           "top5_docs": [
-            "features",
             "tutorial__first-steps",
             "python-types",
-            "deployment__index"
+            "deployment__index",
+            "tutorial__path-params"
           ],
           "relevant": [
             "tutorial__static-files",
@@ -1310,12 +1314,12 @@
           "category": "mixed",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 61.98,
-          "p95_ms": 68.24,
+          "latency_ms": 43.39,
+          "p95_ms": 44.18,
           "top5_docs": [
             "tutorial__bigger-applications",
-            "deployment__server-workers",
             "deployment__docker",
+            "deployment__server-workers",
             "deployment__https"
           ],
           "relevant": [
@@ -1329,8 +1333,8 @@
           "category": "mixed",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 71.07,
-          "p95_ms": 73.36,
+          "latency_ms": 47.89,
+          "p95_ms": 49.67,
           "top5_docs": [
             "advanced__middleware",
             "tutorial__handling-errors",
@@ -1347,13 +1351,14 @@
           "qid": "q8",
           "text": "Make every field as optional with Pydantic in FastAPI",
           "category": "mixed",
-          "recall": 0.0,
-          "mrr": 0.0,
-          "latency_ms": 66.55,
-          "p95_ms": 67.09,
+          "recall": 0.5,
+          "mrr": 0.25,
+          "latency_ms": 90.77,
+          "p95_ms": 94.12,
           "top5_docs": [
-            "index",
-            "advanced__settings"
+            "advanced__settings",
+            "tutorial__schema-extra-example",
+            "tutorial__body-updates"
           ],
           "relevant": [
             "tutorial__body-updates",
@@ -1366,8 +1371,8 @@
           "category": "mixed",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 67.5,
-          "p95_ms": 73.55,
+          "latency_ms": 46.21,
+          "p95_ms": 46.78,
           "top5_docs": [
             "tutorial__dependencies__dependencies-in-path-operation-decorators",
             "advanced__middleware",
@@ -1386,14 +1391,14 @@
           "category": "mixed",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 63.29,
-          "p95_ms": 65.68,
+          "latency_ms": 44.55,
+          "p95_ms": 46.9,
           "top5_docs": [
             "tutorial__dependencies__index",
             "tutorial__middleware",
             "tutorial__security__oauth2-jwt",
-            "tutorial__dependencies__classes-as-dependencies",
-            "tutorial__first-steps"
+            "tutorial__first-steps",
+            "tutorial__dependencies__classes-as-dependencies"
           ],
           "relevant": [
             "tutorial__dependencies__classes-as-dependencies",
@@ -1406,8 +1411,8 @@
           "category": "semantic",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 66.51,
-          "p95_ms": 67.86,
+          "latency_ms": 48.81,
+          "p95_ms": 47.17,
           "top5_docs": [
             "tutorial__testing",
             "tutorial__dependencies__dependencies-in-path-operation-decorators",
@@ -1424,12 +1429,12 @@
           "category": "semantic",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 64.12,
-          "p95_ms": 64.52,
+          "latency_ms": 86.32,
+          "p95_ms": 90.22,
           "top5_docs": [
             "tutorial__dependencies__classes-as-dependencies",
             "tutorial__debugging",
-            "benchmarks"
+            "deployment__docker"
           ],
           "relevant": [
             "deployment__manually",
@@ -1439,15 +1444,15 @@
         {
           "qid": "q13",
           "text": "How to do persistent database connection in FastAPI asyncpg connection pool",
-          "category": "semantic",
+          "category": "mixed",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 65.71,
-          "p95_ms": 67.73,
+          "latency_ms": 45.24,
+          "p95_ms": 50.28,
           "top5_docs": [
             "tutorial__testing",
-            "advanced__middleware",
             "tutorial__dependencies__index",
+            "advanced__middleware",
             "tutorial__response-model",
             "tutorial__middleware"
           ],
@@ -1462,8 +1467,8 @@
           "category": "semantic",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 68.36,
-          "p95_ms": 74.08,
+          "latency_ms": 50.61,
+          "p95_ms": 53.6,
           "top5_docs": [
             "advanced__custom-response",
             "tutorial__dependencies__classes-as-dependencies",
@@ -1480,8 +1485,8 @@
           "category": "semantic",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 64.31,
-          "p95_ms": 66.42,
+          "latency_ms": 44.4,
+          "p95_ms": 45.46,
           "top5_docs": [
             "deployment__server-workers",
             "deployment__docker"
@@ -1497,13 +1502,13 @@
           "category": "hard",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 66.29,
-          "p95_ms": 67.81,
+          "latency_ms": 89.42,
+          "p95_ms": 91.9,
           "top5_docs": [
-            "index",
             "tutorial__query-params-str-validations",
             "tutorial__body",
-            "advanced__custom-response"
+            "advanced__custom-response",
+            "advanced__response-cookies"
           ],
           "relevant": [
             "async"
@@ -1515,8 +1520,8 @@
           "category": "hard",
           "recall": 1.0,
           "mrr": 1.0,
-          "latency_ms": 60.51,
-          "p95_ms": 63.46,
+          "latency_ms": 41.29,
+          "p95_ms": 45.03,
           "top5_docs": [
             "tutorial__background-tasks",
             "tutorial__middleware",
@@ -1533,8 +1538,8 @@
           "category": "hard",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 64.65,
-          "p95_ms": 64.12,
+          "latency_ms": 44.09,
+          "p95_ms": 44.18,
           "top5_docs": [
             "tutorial__testing",
             "advanced__middleware",
@@ -1552,8 +1557,8 @@
           "category": "hard",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 68.29,
-          "p95_ms": 66.22,
+          "latency_ms": 43.57,
+          "p95_ms": 46.46,
           "top5_docs": [
             "tutorial__testing",
             "tutorial__path-params",
@@ -1571,8 +1576,8 @@
           "category": "hard",
           "recall": 0.0,
           "mrr": 0.0,
-          "latency_ms": 66.63,
-          "p95_ms": 70.53,
+          "latency_ms": 47.76,
+          "p95_ms": 49.71,
           "top5_docs": [
             "advanced__middleware",
             "tutorial__query-params-str-validations",

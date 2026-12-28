@@ -32,6 +32,14 @@ RESULTS_PATH  = Path("results/results.json")
 K             = 5    # recall@K and MRR@K
 RRF_K         = 60   # RRF constant — standard default, robust to rank noise
 N_TIMING_RUNS = 10   # runs per query for latency measurement
+
+# Overview pages match almost every query on generic FastAPI vocabulary but rarely
+# answer a specific question, so they are removed from every configuration's results.
+NAV_PAGES = {"index", "features", "benchmarks"}
+# Queries whose answer is not in the corpus at all. They are still run and reported
+# per query, but left out of the averages: failing them is a coverage gap, not a
+# retrieval failure.
+UNANSWERABLE = {"q1"}
 LSA_DIMS      = 300  # latent semantic dimensions (standard for technical corpora)
 
 
@@ -316,6 +324,27 @@ class RerankerConfig:
         return reranked[:k]
 
 
+# ── navigation page filter ────────────────────────────────────────────────────
+
+def without_nav_pages(retrieve_fn, chunk_ids: list[str]):
+    """Wrap a retriever so chunks from NAV_PAGES never appear in its results.
+
+    The wrapped retriever is asked for extra candidates so that k results remain
+    after filtering. The filter runs inside the timed call, so latency includes it.
+    """
+    is_nav = [cid.split("__chunk_")[0] in NAV_PAGES for cid in chunk_ids]
+
+    def retrieve(query: str, k: int) -> list[tuple[int, float]]:
+        fetch = k
+        while True:
+            kept = [(i, s) for i, s in retrieve_fn(query, fetch) if not is_nav[i]]
+            if len(kept) >= k or fetch >= len(chunk_ids):
+                return kept[:k]
+            fetch *= 4
+
+    return retrieve
+
+
 # ── relevance checking ────────────────────────────────────────────────────────
 
 def is_relevant(chunk_id: str, query: dict) -> bool:
@@ -412,16 +441,17 @@ def evaluate_config(
               f"R@5={rec:.2f}  MRR={mrr:.2f}  p95={p95:.0f}ms  "
               f"| {q['text'][:55]}")
 
-    # Aggregate
-    recalls   = [r["recall"]  for r in per_query]
-    mrrs      = [r["mrr"]     for r in per_query]
+    # Aggregate over answerable queries only (see UNANSWERABLE)
+    scored    = [r for r in per_query if r["qid"] not in UNANSWERABLE]
+    recalls   = [r["recall"]  for r in scored]
+    mrrs      = [r["mrr"]     for r in scored]
     p95s      = [r["p95_ms"]  for r in per_query]
 
     # Per-category breakdown
     categories = ["lexical", "mixed", "semantic", "hard"]
     cat_metrics = {}
     for cat in categories:
-        cat_qs = [r for r in per_query if r["category"] == cat]
+        cat_qs = [r for r in scored if r["category"] == cat]
         if cat_qs:
             cat_metrics[cat] = {
                 "n":      len(cat_qs),
@@ -431,7 +461,7 @@ def evaluate_config(
 
     agg = {
         "config":       name,
-        "n_queries":    len(per_query),
+        "n_queries":    len(scored),
         "recall_at_5":  round(sum(recalls) / len(recalls), 3),
         "mrr_at_5":     round(sum(mrrs)    / len(mrrs),    3),
         "p95_ms":       round(sorted(p95s)[math.ceil(0.95 * len(p95s)) - 1], 2),
@@ -466,10 +496,10 @@ def main():
 
     # Evaluate all four
     results = []
-    results.append(evaluate_config("BM25",     bm25_cfg.retrieve,     queries, chunk_ids, K))
-    results.append(evaluate_config("Dense",    dense_cfg.retrieve,    queries, chunk_ids, K))
-    results.append(evaluate_config("Hybrid",   hybrid_cfg.retrieve,   queries, chunk_ids, K))
-    results.append(evaluate_config("Reranker", reranker_cfg.retrieve, queries, chunk_ids, K))
+    for name, cfg in (("BM25", bm25_cfg), ("Dense", dense_cfg),
+                      ("Hybrid", hybrid_cfg), ("Reranker", reranker_cfg)):
+        retrieve = without_nav_pages(cfg.retrieve, chunk_ids)
+        results.append(evaluate_config(name, retrieve, queries, chunk_ids, K))
 
     # Summary table
     print("\n" + "="*65)
@@ -500,6 +530,8 @@ def main():
             "n_pages":  len(set(c["doc_id"] for c in chunks)),
             "source":   "FastAPI official documentation (GitHub raw, master branch)",
         },
+        "nav_pages_excluded": sorted(NAV_PAGES),
+        "unanswerable": sorted(UNANSWERABLE),
         "config_results": results,
     }
     with open(RESULTS_PATH, "w", encoding="utf-8") as f:
