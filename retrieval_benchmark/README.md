@@ -7,7 +7,7 @@ and Dense is within sampling noise (paired bootstrap, see
 [How sure is this](#how-sure-is-this)); the one difference the data do
 support is that the feature-based reranker is worse than Hybrid and Dense.
 
-Every number below is produced by `make run` from the committed corpus and
+Every number below is produced by `make evaluate significance` from the committed corpus and
 queries, and stored in `results/results.json`.
 
 ---
